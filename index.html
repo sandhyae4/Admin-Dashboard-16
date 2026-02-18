@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>ADMIN PANEL</h2>
+        <ul>
+            <li onclick="showPage('dashboard')">📊 Dashboard</li>
+            <li onclick="showPage('users')">👥 Users</li>
+            <li onclick="showPage('reports')">📄 Reports</li>
+            <li onclick="showPage('settings')">⚙️ Settings</li>
+        </ul>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1 id="pageTitle">Dashboard</h1>
+            <span class="admin-badge">Welcome, Admin</span>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active">
+            <div class="cards">
+                <div class="card">
+                    <h3>Total Users</h3>
+                    <p id="totalUsers">0</p>
+                </div>
+                <div class="card"><h3>Revenue</h3><p>₹86,500</p></div>
+                <div class="card"><h3>Orders</h3><p>320</p></div>
+                <div class="card"><h3>Pending Users</h3><p id="pendingUsers">0</p></div>
+            </div>
+
+            <div class="charts">
+                <div class="chart-box">
+                    <h3>Revenue Trend</h3>
+                    <canvas id="lineChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h3>User Status Overview</h3>
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- USERS -->
+        <section id="users" class="page">
+            <div class="panel">
+                <h2>Registered Users</h2>
+                <table>
+                    <thead>
+                        <tr><th>Name</th><th>Email</th><th>Status</th></tr>
+                    </thead>
+                    <tbody id="usersTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- REPORTS -->
+        <section id="reports" class="page">
+            <div class="cards">
+                <div class="card clickable" onclick="openReport('revenue')">📊 Monthly Revenue Report</div>
+                <div class="card clickable" onclick="openReport('activity')">👥 User Activity Report</div>
+                <div class="card clickable" onclick="openReport('orders')">📦 Order Summary Report</div>
+            </div>
+            <div id="reportResult" class="panel"></div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="settings" class="page">
+            <div class="cards">
+                <div class="card clickable" onclick="openSetting('notify')">🔔 Notification Settings</div>
+                <div class="card clickable" onclick="openSetting('password')">🔐 Change Password</div>
+                <div class="card clickable" onclick="openSetting('theme')">🎨 Theme Preferences</div>
+            </div>
+            <div id="settingsResult" class="panel"></div>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
